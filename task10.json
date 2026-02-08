@@ -1,0 +1,27 @@
+{
+  "lastName": "Мутный",
+  "firstName": "Виктор",
+  "patronymic": "Игоревич",
+  "birthYear": 2010,
+  "grade": 5,
+  "studyTerm": 9,
+  "favoriteSubjects": [
+    "Математика",
+    "Информатика",
+    "Английский язык"
+  ],
+  "registrationPlace": {
+    "country": "Россия",
+    "city": "Казань",
+    "street": "ул. Баумана",
+    "houseNumber": "10",
+    "apartmentNumber": "25"
+  },
+  "residencePlace": {
+    "country": "Россия",
+    "city": "Казань",
+    "street": "пр. Победы",
+    "houseNumber": "120",
+    "apartmentNumber": "48"
+  }
+}

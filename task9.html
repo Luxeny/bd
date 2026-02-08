@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Задание 8–9 — Школьник</title>
+  <style>
+    :root{
+      --bg1:#0f172a;
+      --bg2:#111827;
+      --card: rgba(255,255,255,.08);
+      --cardBorder: rgba(255,255,255,.14);
+      --text:#e5e7eb;
+      --muted:#94a3b8;
+      --accent:#22c55e;
+      --danger:#ef4444;
+      --row: rgba(0,0,0,.18);
+    }
+
+    * { box-sizing: border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 20% 10%, #1d4ed8 0%, transparent 55%),
+                  radial-gradient(900px 500px at 80% 20%, #22c55e 0%, transparent 55%),
+                  linear-gradient(180deg, var(--bg1), var(--bg2));
+      color: var(--text);
+      padding: 24px;
+    }
+
+    .card{
+      width:min(980px, 100%);
+      background: var(--card);
+      border: 1px solid var(--cardBorder);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+    }
+
+    header{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom: 14px;
+    }
+
+    h1{
+      margin:0;
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.15;
+    }
+
+    .panel{
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.12);
+      margin-top: 12px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 220px 1fr;
+      gap: 15px 14px;
+      margin: 0;
+    }
+
+    .k{ color: var(--muted); }
+    .v{ font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+
+    .chip{
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: var(--row);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    button{
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(34,197,94,.16);
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    button:hover{ background: rgba(34,197,94,.24); }
+
+    .secondary{
+      background: rgba(255,255,255,.08);
+    }
+    .secondary:hover{
+      background: rgba(255,255,255,.12);
+    }
+
+    .msg{
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.16);
+      color: var(--muted);
+      font-size: 14px;
+      flex: 1 1 320px;
+    }
+    .error{
+      border-color: rgba(239,68,68,.35);
+      background: rgba(239,68,68,.08);
+      color: #fecaca;
+    }
+    .ok{
+      border-color: rgba(34,197,94,.35);
+      background: rgba(34,197,94,.08);
+      color: #bbf7d0;
+    }
+
+    .modalOverlay{
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.55);
+      display:none;
+      place-items:center;
+      padding: 24px;
+    }
+    .modalOverlay.open{ display:grid; }
+
+    .modal{
+      width: min(520px, 100%);
+      background: rgba(17,24,39,.78);
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 30px 90px rgba(0,0,0,.55);
+      backdrop-filter: blur(12px);
+    }
+
+    .modalHeader{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:10px;
+      margin-bottom: 12px;
+    }
+
+    .modalTitle{
+      margin:0;
+      font-size: 18px;
+    }
+
+    .modalText{
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 6px;
+      line-height: 1.35;
+    }
+
+    .xBtn{
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.16);
+      padding: 8px 10px;
+      border-radius: 12px;
+      cursor:pointer;
+      color: var(--text);
+      font-weight: 900;
+    }
+
+    input{
+      width:100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.22);
+      color: var(--text);
+      outline:none;
+      font-size: 15px;
+      margin: 10px 0 12px;
+    }
+
+    .modalActions{
+      display:flex;
+      gap:10px;
+      justify-content:flex-end;
+      flex-wrap:wrap;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header>
+      <div>
+        <h1>Объект «Школьник»</h1>
+      </div>
+    </header>
+
+    <div class="panel">
+      <dl class="grid">
+        <dt class="k">Фамилия</dt>
+        <dd class="v" id="outLastName">—</dd>
+
+        <dt class="k">Имя</dt>
+        <dd class="v" id="outFirstName">—</dd>
+
+        <dt class="k">Отчество</dt>
+        <dd class="v" id="outPatronymic">—</dd>
+
+        <dt class="k">Год рождения</dt>
+        <dd class="v" id="outBirthYear">не задан</dd>
+
+        <dt class="k">Класс</dt>
+        <dd class="v" id="outGrade">—</dd>
+
+        <dt class="k">Срок обучения</dt>
+        <dd class="v" id="outStudyTerm">—</dd>
+
+        <dt class="k">Любимые дисциплины</dt>
+        <dd class="v">
+          <div class="chips" id="outSubjects"></div>
+        </dd>
+
+        <dt class="k">Место прописки</dt>
+        <dd class="v" id="outRegistration">—</dd>
+
+        <dt class="k">Место проживания</dt>
+        <dd class="v" id="outResidence">—</dd>
+      </dl>
+
+      <div class="actions">
+        <button id="addYearBtn" type="button">Добавить год рождения</button>
+
+        <button id="nextGradeBtn" type="button">Следующий класс</button>
+        <button id="term9Btn" class="secondary" type="button">Срок: 9</button>
+        <button id="term11Btn" class="secondary" type="button">Срок: 11</button>
+
+        <div id="message" class="msg">
+          Год рождения изначально не задан. Нажмите кнопку «Добавить год рождения».
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="overlay" class="modalOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Добавить год рождения">
+      <div class="modalHeader">
+        <div>
+          <h2 class="modalTitle">Добавить год рождения</h2>
+          <div class="modalText" id="rangeText">—</div>
+        </div>
+        <button class="xBtn" id="closeModalBtn" type="button">✕</button>
+      </div>
+
+      <input id="yearInput" type="number" placeholder="Например, 2010" />
+
+      <div class="modalActions">
+        <button class="secondary" id="cancelBtn" type="button">Отмена</button>
+        <button id="saveBtn" type="button">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pupil = {
+      lastName: "Мутный",
+      firstName: "Виктор",
+      patronymic: "Игоревич",
+      grade: 5,
+      studyTerm: 9,
+
+      favoriteSubjects: ["Математика", "Информатика", "Английский язык"],
+
+      registrationPlace: {
+        country: "Россия",
+        city: "Казань",
+        street: "ул. Баумана",
+        houseNumber: "10",
+        apartmentNumber: "25"
+      },
+
+      residencePlace: {
+        country: "Россия",
+        city: "Казань",
+        street: "пр. Победы",
+        houseNumber: "120",
+        apartmentNumber: "48"
+      },
+
+      formatAddress: function (addr) {
+        return `${addr.country}, г. ${addr.city}, ${addr.street}, д. ${addr.houseNumber}, кв. ${addr.apartmentNumber}`;
+      },
+
+      printInfo: function () {
+        document.getElementById("outLastName").textContent = this.lastName;
+        document.getElementById("outFirstName").textContent = this.firstName;
+        document.getElementById("outPatronymic").textContent = this.patronymic;
+
+        document.getElementById("outBirthYear").textContent =
+          (this.birthYear === undefined) ? "не задан" : this.birthYear;
+
+        document.getElementById("outGrade").textContent = this.grade;
+        document.getElementById("outStudyTerm").textContent = this.studyTerm;
+
+        const subjectsBox = document.getElementById("outSubjects");
+        subjectsBox.innerHTML = "";
+        for (const s of this.favoriteSubjects) {
+          const chip = document.createElement("span");
+          chip.className = "chip";
+          chip.textContent = s;
+          subjectsBox.appendChild(chip);
+        }
+
+        document.getElementById("outRegistration").textContent = this.formatAddress(this.registrationPlace);
+        document.getElementById("outResidence").textContent = this.formatAddress(this.residencePlace);
+      },
+
+      addBirthYear: function (year) {
+        const currentYear = new Date().getFullYear();
+        const minYear = currentYear - 200;
+
+        const y = Number(year);
+
+        if (!Number.isFinite(y) || !Number.isInteger(y)) {
+          return { ok: false, message: "Неверный год: нужно целое число." };
+        }
+        if (y < minYear || y > currentYear) {
+          return { ok: false, message: `Неверный год: допустимый диапазон [${minYear}..${currentYear}].` };
+        }
+
+        this.birthYear = y;
+        return { ok: true, message: `Год рождения добавлен: ${y}.` };
+      },
+
+      nextGrade: function () {
+        const maxGrade = this.studyTerm;
+
+        if (this.grade >= maxGrade) {
+          return {
+            ok: false,
+            message: `Максимальный класс достигнут: ${maxGrade} (срок обучения ${this.studyTerm}).`
+          };
+        }
+
+        this.grade = this.grade + 1;
+        return { ok: true, message: `Переведён в следующий класс: теперь ${this.grade}.` };
+      },
+
+      setStudyTerm: function (term) {
+        const t = Number(term);
+        if (t !== 9 && t !== 11) {
+          return { ok: false, message: "Срок обучения может быть только 9 или 11." };
+        }
+        this.studyTerm = t;
+
+        if (this.grade > t) {
+          this.grade = t;
+          return { ok: true, message: `Срок обучения: ${t}. Класс приведён к максимуму: ${t}.` };
+        }
+
+        return { ok: true, message: `Срок обучения установлен: ${t}.` };
+      }
+    };
+
+    function showMessage(text, type) {
+      const msg = document.getElementById("message");
+      msg.textContent = text;
+      msg.classList.remove("error", "ok");
+      if (type) msg.classList.add(type);
+    }
+
+    const overlay = document.getElementById("overlay");
+    const yearInput = document.getElementById("yearInput");
+
+    function openModal() {
+      const currentYear = new Date().getFullYear();
+      const minYear = currentYear - 200;
+      document.getElementById("rangeText").textContent =
+        `Введите год в диапазоне [${minYear}..${currentYear}].`;
+
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      yearInput.value = "";
+      yearInput.focus();
+    }
+
+    function closeModal() {
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+    }
+
+    pupil.printInfo();
+
+    document.getElementById("addYearBtn").addEventListener("click", openModal);
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("cancelBtn").addEventListener("click", closeModal);
+
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      const result = pupil.addBirthYear(yearInput.value);
+
+      if (result.ok) {
+        pupil.printInfo();
+        showMessage(result.message, "ok");
+        console.log("Объект pupil после добавления года:", pupil);
+        closeModal();
+      } else {
+        showMessage(result.message, "error");
+      }
+    });
+
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!overlay.classList.contains("open")) return;
+
+      if (e.key === "Escape") closeModal();
+      if (e.key === "Enter") document.getElementById("saveBtn").click();
+    });
+
+    document.getElementById("nextGradeBtn").addEventListener("click", () => {
+      const res = pupil.nextGrade();
+      pupil.printInfo();
+      showMessage(res.message, res.ok ? "ok" : "error");
+      console.log("pupil:", pupil);
+    });
+
+    document.getElementById("term9Btn").addEventListener("click", () => {
+      const res = pupil.setStudyTerm(9);
+      pupil.printInfo();
+      showMessage(res.message, res.ok ? "ok" : "error");
+    });
+
+    document.getElementById("term11Btn").addEventListener("click", () => {
+      const res = pupil.setStudyTerm(11);
+      pupil.printInfo();
+      showMessage(res.message, res.ok ? "ok" : "error");
+    });
+  </script>
+</body>
+</html>
